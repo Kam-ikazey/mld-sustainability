@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MyLocalDost — Rewind the Planet</title>
+  <meta name="description" content="India's most sustainable travel brand. How MLD measures impact across 7 parameters, 30 indicators, and 6 elements.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       RESET & ROOT STYLES
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #070d09; /* Deep black-forest green */
+      --forest: #12271b;
+      --forest-deep: #070d09;
+      --leaf: #3daa6d;
+      --leaf-light: #5ec88a;
+      --leaf-glow: rgba(61, 170, 109, 0.25);
+      --sand: #f5f0e3;
+      --sand-dim: rgba(245, 240, 227, 0.7);
+      --sand-faint: rgba(245, 240, 227, 0.45);
+      --white: #ffffff;
+      --border: rgba(245, 240, 227, 0.08);
+      --card: rgba(245, 240, 227, 0.035);
+      --card-hover: rgba(245, 240, 227, 0.06);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --r-sm: 12px;
+      --r-md: 18px;
+      --r-lg: 24px;
+      --nav-h: 60px;
+      --tab-h: 68px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--sand);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.loading {
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       LOADING SCREEN
+       ========================================================================== */
+    #loadingScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: #060b07;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #loadingScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(61, 170, 109, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(61, 170, 109, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 20s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to { background-position: 60px 60px; }
+    }
+
+    .loader-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .loader-logo {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--leaf-light);
+      opacity: 0.8;
+    }
+
+    .loader-ring {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loader-ring svg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.03);
+      stroke-width: 3;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: var(--leaf);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 264;
+      stroke-dashoffset: 264;
+      animation: ringDraw 2.5s ease forwards;
+    }
+
+    @keyframes ringDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .loader-icon {
+      font-size: 36px;
+      z-index: 2;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .loader-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 180px;
+    }
+
+    .loader-bar {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .loader-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--leaf), var(--leaf-light));
+      animation: barLoad 2.8s ease forwards;
+    }
+
+    @keyframes barLoad {
+      0% { width: 0; }
+      30% { width: 35%; }
+      60% { width: 60%; }
+      85% { width: 88%; }
+      100% { width: 100%; }
+    }
+
+    .loader-label {
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: var(--sand-faint);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       SCROLL-REVEAL REVEAL ANIMATIONS
+       ========================================================================== */
+    .anim-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .anim-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       NAVIGATION & DOCK SYSTEM
+       ========================================================================== */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      z-index: 100;
+      background: rgba(7, 13, 9, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .nav.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      padding: 0 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .nav-logo {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      color: var(--sand);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      background: rgba(61, 170, 109, 0.1);
+      border: 1px solid rgba(61, 170, 109, 0.25);
+      border-radius: 100px;
+      font-size: 11px;
+      color: var(--leaf-light);
+      font-weight: 600;
+    }
+
+    .nav-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--leaf-light);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    /* Floating Tab Bar */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--tab-h);
+      background: rgba(7, 13, 9, 0.92);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 100;
+      padding-bottom: env(safe-area-inset-bottom);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      pointer-events: none;
+    }
+
+    .tab-bar.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--sand-faint);
+      cursor: pointer;
+      font-family: var(--font);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 8px 12px;
+      transition: color 0.3s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      color: var(--leaf-light);
+    }
+
+    .tab-btn svg {
+      transition: transform 0.2s ease;
+    }
+
+    .tab-btn:active svg {
+      transform: scale(0.9);
+    }
+
+    @media (min-width: 769px) {
+      .tab-bar {
+        max-width: 500px;
+        left: 50%;
+        transform: translate(-50%, 20px);
+        bottom: 24px;
+        border-radius: 34px;
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+      }
+      .tab-bar.show {
+        transform: translate(-50%, 0);
+      }
+    }
+
+    /* ==========================================================================
+       HERO BANNER SECTION (Desktop: 50vh, Mobile: 100vh)
+       ========================================================================== */
+    .banner {
+      position: relative;
+      width: 100%;
+      height: 50vh;
+      min-height: 480px;
+      display: flex;
+      overflow: hidden;
+      background: linear-gradient(155deg, var(--forest-deep) 0%, #0a140f 50%, #102318 100%);
+    }
+
+    /* Star Particle Background */
+    .banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1.5px 1.5px at 10% 20%, rgba(255,255,255,0.12) 50%, transparent 50%),
+        radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.08) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 50% 15%, rgba(255,255,255,0.1) 50%, transparent 50%),
+        radial-gradient(1px 1px at 70% 45%, rgba(255,255,255,0.06) 50%, transparent 50%),
+        radial-gradient(2px 2px at 85% 75%, rgba(255,255,255,0.09) 50%, transparent 50%),
+        radial-gradient(1px 1px at 15% 80%, rgba(255,255,255,0.05) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 60% 85%, rgba(255,255,255,0.07) 50%, transparent 50%),
+        radial-gradient(1px 1px at 90% 20%, rgba(255,255,255,0.05) 50%, transparent 50%);
+      animation: drift 24s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes drift {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-40px); }
+    }
+
+    /* Vein pattern overlay */
+    .banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, transparent 42%, rgba(61,170,109,0.02) 50%, transparent 58%),
+        linear-gradient(45deg, transparent 42%, rgba(61,170,109,0.015) 50%, transparent 58%);
+      pointer-events: none;
+    }
+
+    /* LEFT PANEL: HERO (2/3 width) */
+    .hero-panel {
+      position: relative;
+      z-index: 2;
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 60px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--leaf-light);
+      background: rgba(61, 170, 109, 0.1);
+      border: 1px solid rgba(61, 170, 109, 0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      opacity: 0;
+    }
+
+    body.loaded .hero-badge {
+      animation: fadeUp 0.6s ease forwards 0.3s;
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 3.8vw, 50px);
+      font-weight: 700;
+      color: var(--sand);
+      line-height: 1.15;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+
+    .hero-title .line {
+      display: block;
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+    body.loaded .hero-title .line {
+      animation: revealLine 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    body.loaded .hero-title .line:nth-child(1) { animation-delay: 0.5s; }
+    body.loaded .hero-title .line:nth-child(2) { animation-delay: 0.7s; }
+
+    .hero-title .highlight {
+      color: var(--leaf-light);
+      position: relative;
+    }
+
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--leaf);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    body.loaded .hero-title .highlight::after {
+      animation: underline 0.8s ease forwards 1.4s;
+    }
+
+    @keyframes underline {
+      to { transform: scaleX(1); }
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--sand-dim);
+      max-width: 520px;
+      margin-top: 18px;
+      opacity: 0;
+    }
+
+    body.loaded .hero-sub {
+      animation: fadeUp 0.8s ease forwards 1.1s;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 14px 32px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--forest-deep);
+      background: var(--leaf-light);
+      border: none;
+      border-radius: 28px;
+      cursor: pointer;
+      opacity: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    body.loaded .hero-cta {
+      animation: fadeUp 0.6s ease forwards 1.5s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px var(--leaf-glow);
+    }
+
+    .hero-cta .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .hero-cta:hover .arrow {
+      transform: translateX(3px);
+    }
+
+    /* Rewinding Orb Component */
+    .rewind-orb {
+      position: absolute;
+      right: 40px;
+      bottom: 40px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(61, 170, 109, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+
+    body.loaded .rewind-orb {
+      animation: fadeIn 1s ease forwards 1.8s;
+    }
+
+    .rewind-orb::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(61, 170, 109, 0.12);
+      animation: spin 16s linear infinite reverse;
+    }
+
+    .rewind-orb::after {
+      content: '';
+      position: absolute;
+      inset: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--leaf-glow) 0%, transparent 70%);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .rewind-icon {
+      font-size: 28px;
+      color: var(--leaf-light);
+      animation: spin 10s linear infinite reverse;
+      z-index: 1;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* RIGHT PANEL: 6 ELEMENTS CAROUSEL (1/3 width) */
+    .elements-panel {
+      position: relative;
+      z-index: 2;
+      width: 33.333%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+      border-left: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(7,13,9,0.75) 0%, rgba(7,13,9,0.4) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .elements-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-bottom: 20px;
+      opacity: 0;
+    }
+
+    body.loaded .elements-label {
+      animation: fadeUp 0.6s ease forwards 0.8s;
+    }
+
+    .element-slider {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+    }
+
+    .element-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      pointer-events: none;
+    }
+
+    .element-slide.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .element-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .element-icon {
+      font-size: 24px;
+    }
+
+    .element-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--sand);
+    }
+
+    .element-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--sand-dim);
+      margin-bottom: 10px;
+    }
+
+    .element-wellbeing {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--leaf-light);
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+
+    .element-property {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--sand-faint);
+      font-style: italic;
+    }
+
+    .element-dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .element-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(245, 240, 227, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .element-dot.active {
+      background: var(--leaf);
+      box-shadow: 0 0 8px var(--leaf-glow);
+      transform: scale(1.3);
+    }
+
+    /* ==========================================================================
+       MAIN STORY CONTAINER (Responsive desktop-spanning portal)
+       ========================================================================== */
+    .main {
+      padding-top: 40px;
+      padding-bottom: calc(var(--tab-h) + 40px);
+      max-width: 900px;
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .story-section {
+      padding: 60px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 32px;
+      align-items: flex-start;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--sand);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--leaf);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* Remember? Section Typography */
+    .scroll-section.intro-story {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .scroll-section.intro-story p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--sand-dim);
+      margin-bottom: 24px;
+    }
+
+    .scroll-section.intro-story p.lead-p {
+      font-size: 22px;
+      font-family: 'Playfair Display', serif;
+      color: var(--sand);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .scroll-section.intro-story p.regional-p {
+      border-left: 3px solid var(--leaf);
+      padding-left: 20px;
+      margin-top: 32px;
+      color: var(--sand-dim);
+    }
+
+    /* Poetic Glass Card */
+    .number-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid rgba(61, 170, 109, 0.15);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.05);
+      border-radius: 24px;
+      padding: 40px;
+      margin: 48px auto;
+      position: relative;
+      overflow: hidden;
+      max-width: 800px;
+    }
+
+    .number-card::before {
+      content: '“';
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 140px;
+      font-family: 'Playfair Display', serif;
+      color: rgba(61, 170, 109, 0.04);
+      line-height: 1;
+    }
+
+    .number-card p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--sand-dim);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .number-card p.quote-highlight {
+      font-size: 18px;
+      font-family: 'Playfair Display', serif;
+      color: var(--sand);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .number-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Parameter Cards Grid */
+    .param-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .param-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--accent);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .param-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .param-weight {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .param-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sand);
+    }
+
+    .param-desc {
+      font-size: 13.5px;
+      color: var(--sand-dim);
+      line-height: 1.6;
+    }
+
+    .param-bar {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 3px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    .param-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--accent);
+      width: 0%;
+      transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Donut Chart Block */
+    .donut-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 32px;
+      margin-top: 24px;
+    }
+
+    .donut-chart {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      flex-shrink: 0;
+    }
+
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .donut-seg {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      transition-delay: var(--delay);
+    }
+
+    .donut-wrapper.visible .donut-seg {
+      opacity: 1;
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .donut-center-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--leaf-light);
+    }
+
+    .donut-center-label {
+      font-size: 9px;
+      color: var(--sand-faint);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .donut-legend {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      flex: 1;
+    }
+
+    .donut-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--sand-dim);
+      font-weight: 500;
+    }
+
+    .donut-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .donut-wrapper {
+        flex-direction: column;
+        gap: 28px;
+        padding: 24px;
+      }
+      .donut-legend {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+    }
+
+    /* Assessment Flow Pipeline */
+    .flow-pipeline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .flow-step {
+      flex: 1;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 20px 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .flow-step:hover {
+      transform: translateY(-2px);
+    }
+
+    .flow-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .flow-step-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--sand);
+    }
+
+    .flow-step-sub {
+      font-size: 10.5px;
+      color: var(--sand-faint);
+    }
+
+    .flow-arrow {
+      color: var(--leaf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .flow-pipeline {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+      }
+    }
+
+    .elements-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .element-pill {
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--el-color);
+      color: var(--el-color);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .element-pill:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Scoring circles & exceptions */
+    .glass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      transition: background 0.2s, transform 0.15s;
+      margin-bottom: 16px;
+    }
+
+    .scoring-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .threshold-ring {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      flex-shrink: 0;
+    }
+
+    .threshold-ring svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .th-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.03);
+      stroke-width: 6;
+    }
+
+    .th-fill {
+      fill: none;
+      stroke: var(--leaf);
+      stroke-width: 6;
+      stroke-linecap: round;
+      filter: drop-shadow(0 0 6px var(--leaf-glow));
+      transition: stroke-dashoffset 2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .threshold-val {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--leaf-light);
+    }
+
+    .threshold-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--sand);
+    }
+
+    .threshold-desc {
+      font-size: 13.5px;
+      color: var(--sand-dim);
+      line-height: 1.6;
+    }
+
+    .highlight-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(61,170,109,0.03) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid rgba(61, 170, 109, 0.15);
+    }
+
+    .highlight-icon {
+      font-size: 26px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .highlight-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--sand);
+    }
+
+    .highlight-text {
+      font-size: 13.5px;
+      color: var(--sand-dim);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 580px) {
+      .scoring-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    /* Technical Framework grids */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .tech-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 18px;
+      transition: transform 0.15s;
+    }
+
+    .tech-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .tech-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .tech-pct {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--leaf-light);
+    }
+
+    .tech-max {
+      font-size: 10px;
+      color: var(--sand-faint);
+      font-weight: 700;
+    }
+
+    .tech-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--sand);
+    }
+
+    .tech-card-desc {
+      font-size: 11px;
+      color: var(--sand-dim);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 900px) {
+      .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .tech-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Algo formulas */
+    .algo-card {
+      border: 1px solid rgba(61, 170, 109, 0.15);
+    }
+
+    .algo-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--leaf);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .algo-formula {
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--leaf-light);
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      background: rgba(61, 170, 109, 0.05);
+      border: 1px solid rgba(61, 170, 109, 0.15);
+      border-radius: 8px;
+      white-space: nowrap;
+      overflow-x: auto;
+    }
+
+    .algo-desc {
+      font-size: 13.5px;
+      color: var(--sand-dim);
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    /* CO2 calculation structures */
+    .co2-intro {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .co2-intro-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .co2-intro p {
+      font-size: 13.5px;
+      color: var(--sand-dim);
+      line-height: 1.7;
+    }
+
+    .co2-intro-lead {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--sand);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .co2-areas {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+      margin-bottom: 24px;
+    }
+
+    .co2-area-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 20px 12px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .co2-area-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .co2-area-icon {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .co2-area-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--sand);
+    }
+
+    .co2-area-what {
+      font-size: 10.5px;
+      color: var(--sand-faint);
+      line-height: 1.4;
+    }
+
+    @media (max-width: 768px) {
+      .co2-areas {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Calculation Cards */
+    .calc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .calc-header {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sand);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .calc-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .calc-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--sand-dim);
+      line-height: 1.5;
+    }
+
+    .calc-step b {
+      color: var(--sand);
+      font-weight: 700;
+    }
+
+    .calc-step-num {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(61, 170, 109, 0.12);
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--leaf-light);
+    }
+
+    /* KPI grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 20px 12px;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 6px;
+      color: var(--leaf-light);
+    }
+
+    .kpi-val span {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      color: var(--sand-faint);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 768px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Safeguards lists */
+    .safeguard-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .safeguard-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .safeguard-item:last-child {
+      border-bottom: none;
+    }
+
+    .safeguard-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--leaf);
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      width: 28px;
+    }
+
+    .safeguard-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--sand);
+      margin-bottom: 4px;
+    }
+
+    .safeguard-desc {
+      font-size: 13.5px;
+      color: var(--sand-dim);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       GUEST EXPERIENCE FLIP CARDS SYSTEM
+       ========================================================================== */
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .fc-card {
+      perspective: 800px;
+      height: 220px;
+      cursor: pointer;
+    }
+
+    .fc-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fc-card.flipped .fc-inner {
+      transform: rotateY(180deg);
+    }
+
+    .fc-front, .fc-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--r-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .fc-front {
+      background: var(--fc-bg);
+      border: 1px solid rgba(245, 240, 227, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+
+    .fc-back {
+      background: rgba(245, 240, 227, 0.05);
+      border: 1px solid rgba(245, 240, 227, 0.12);
+      transform: rotateY(180deg);
+      align-items: flex-start;
+      justify-content: flex-start;
+      text-align: left;
+      overflow-y: auto;
+      gap: 8px;
+    }
+
+    .fc-score {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--fc-color);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 3px 8px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .fc-emoji-big {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .fc-card-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--fc-color);
+    }
+
+    .fc-card-sub {
+      font-size: 10.5px;
+      color: var(--sand-faint);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .fc-tap {
+      font-size: 9px;
+      color: var(--sand-faint);
+      margin-top: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.5;
+    }
+
+    .fc-back-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--sand);
+      line-height: 1.4;
+    }
+
+    .fc-back-body {
+      font-size: 11px;
+      color: var(--sand-dim);
+      line-height: 1.55;
+    }
+
+    .fc-back-hl {
+      font-size: 11px;
+      color: var(--leaf-light);
+      font-weight: 600;
+      line-height: 1.4;
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px solid rgba(245, 240, 227, 0.08);
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .fc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .fc-grid {
+        grid-template-columns: 1fr;
+      }
+      .fc-card {
+        height: 200px;
+      }
+    }
+
+    /* Tier Table Components */
+    .tier-table-wrapper {
+      overflow-x: auto;
+      margin: 32px 0;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .tier-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .tier-table th, .tier-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tier-table th {
+      font-weight: 700;
+      color: var(--leaf-light);
+      background: rgba(255,255,255,0.01);
+    }
+
+    .tier-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .tier-table tr:hover td {
+      background: var(--card-hover);
+    }
+
+    .tier-name {
+      font-weight: 700;
+      color: var(--sand);
+    }
+
+    .tier-score {
+      font-weight: 700;
+      color: var(--leaf-light);
+    }
+
+    /* Offset components */
+    .offset-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+      margin-bottom: 24px;
+    }
+
+    .offset-pillar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 24px 16px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .offset-pillar:hover {
+      transform: translateY(-2px);
+    }
+
+    .offset-pillar-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .offset-pillar-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--sand);
+    }
+
+    .offset-pillar-desc {
+      font-size: 11px;
+      color: var(--sand-dim);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .offset-pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .offset-summary {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      border: 1px solid rgba(61, 170, 109, 0.15);
+    }
+
+    .offset-summary-icon {
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    .offset-summary-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sand);
+      margin-bottom: 6px;
+    }
+
+    .offset-summary-text {
+      font-size: 13.5px;
+      color: var(--sand-dim);
+      line-height: 1.6;
+    }
+
+    /* Closing / What If */
+    .closing-section {
+      text-align: center;
+      padding: 80px 24px 100px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .closing-section p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--sand-dim);
+      margin-bottom: 24px;
+    }
+
+    .closing-section p.highlight-p {
+      font-size: 18px;
+      font-family: 'Playfair Display', serif;
+      color: var(--sand);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .closing-section .tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      color: var(--leaf-light);
+      margin-top: 40px;
+      font-weight: 700;
+      text-shadow: 0 0 12px var(--leaf-glow);
+      letter-spacing: 0.5px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE ADAPTATIONS
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .banner {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 600px;
+        flex-direction: column;
+      }
+
+      .hero-panel {
+        width: 100%;
+        padding: 40px 24px 20px;
+        order: 1;
+        flex: 1;
+        justify-content: flex-start;
+        padding-top: 60px;
+      }
+
+      .elements-panel {
+        width: 100%;
+        height: auto;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding: 24px 24px;
+        order: 2;
+        flex: 0 0 auto;
+      }
+
+      .element-slider {
+        height: 180px;
+      }
+
+      .element-dots {
+        margin-top: 16px;
+      }
+
+      .rewind-orb {
+        right: 24px;
+        bottom: auto;
+        top: 20px;
+        width: 60px;
+        height: 60px;
+      }
+
+      .rewind-icon {
+        font-size: 16px;
+      }
+
+      .main {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    /* ==========================================================================
+       KEYFRAMES DEFINITIONS
+       ========================================================================== */
+    @keyframes revealLine {
+      0% {
+        opacity: 0;
+        transform: translateY(100%);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body class="loading">
+
+  <!-- ==================== LOADING SCREEN ==================== -->
+  <div id="loadingScreen">
+    <div class="loader-bg"></div>
+    <div class="loader-content">
+      <div class="loader-logo">M Y L O C A L D O S T</div>
+      <div class="loader-ring">
+        <svg viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" class="ring-track"/>
+          <circle cx="50" cy="50" r="42" class="ring-fill"/>
+        </svg>
+        <div class="loader-icon">🌿</div>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        <div class="loader-label">REWINDING THE PLANET</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER NAVIGATION ==================== -->
+  <nav class="nav" id="mainNav">
+    <div class="nav-inner">
+      <div class="nav-logo">M L D</div>
+      <div class="nav-right">
+        <div class="nav-pill"><span class="nav-dot"></span><span>Explainer</span></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== SECTION 1: THE HERO BANNER ==================== -->
+  <section class="banner" id="banner">
+
+    <!-- Left: Hero Panel (2/3 width) -->
+    <div class="hero-panel">
+      <span class="hero-badge">Sustainability at MyLocalDost</span>
+
+      <h1 class="hero-title">
+        <span class="line"><span class="highlight">Rewind</span> the Planet.</span>
+        <span class="line">Bring Back You.</span>
+      </h1>
+
+      <p class="hero-sub">
+        We are building India's most sustainable travel brand. Not in the usual way. Not by switching to paper straws or saving fuel. We do all of that too, but that is just the bare minimum. We are building something that brings back cleaner air, deeper sleep, and food that actually heals you.
+      </p>
+
+      <button class="hero-cta" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
+        Read the full story <span class="arrow">&rarr;</span>
+      </button>
+
+      <div class="rewind-orb">
+        <span class="rewind-icon">&#x21BA;</span>
+      </div>
+    </div>
+
+    <!-- Right: 6 Elements Vertical Slideshow (1/3 width) -->
+    <div class="elements-panel">
+      <div class="elements-label">The Six Elements</div>
+
+      <div class="element-slider" id="elementSlider">
+        <!-- Air Slide -->
+        <div class="element-slide active" data-index="0">
+          <div class="element-header">
+            <span class="element-icon">🌬️</span>
+            <span class="element-name">Air</span>
+          </div>
+          <div class="element-desc">Our properties sit where the air is still genuinely clean. Renewables and forests keep it that way.</div>
+          <div class="element-wellbeing">🧘 Breathing this air for just 3 days measurably improves lung function and lowers inflammation.</div>
+          <div class="element-property">🏠 One of our homes runs 75% on solar, producing so much clean power it gives electricity back to the grid.</div>
+        </div>
+
+        <!-- Water Slide -->
+        <div class="element-slide" data-index="1">
+          <div class="element-header">
+            <span class="element-icon">💧</span>
+            <span class="element-name">Water</span>
+          </div>
+          <div class="element-desc">Harvested from rain, drawn from springs, filtered and tested. Water you can drink without a second thought.</div>
+          <div class="element-wellbeing">🧘 No chlorine, no fluoride. Your skin softens. Your hair changes. Your body notices immediately.</div>
+          <div class="element-property">🏠 One property has run entirely on harvested rainwater for over 11 years, filtering it through natural gravel and UV light.</div>
+        </div>
+
+        <!-- Fire Slide -->
+        <div class="element-slide" data-index="2">
+          <div class="element-header">
+            <span class="element-icon">🔥</span>
+            <span class="element-name">Fire</span>
+          </div>
+          <div class="element-desc">Honest kitchens. Food grown on the property, cooked over a chulha, using inherited recipes.</div>
+          <div class="element-wellbeing">🧘 Chulha-cooked meals preserve up to 30% more antioxidants than high-heat methods.</div>
+          <div class="element-property">🏠 At one home, guests catch river trout from the waters and have it cooked over wood fire within the hour.</div>
+        </div>
+
+        <!-- Earth Slide -->
+        <div class="element-slide" data-index="3">
+          <div class="element-header">
+            <span class="element-icon">🌍</span>
+            <span class="element-name">Earth</span>
+          </div>
+          <div class="element-desc">Our homes compost, rewild, and plant native trees. Many sequester more carbon than they produce.</div>
+          <div class="element-wellbeing">🧘 Dense tree canopies release phytoncides that measurably reduce cortisol by 10 to 15%.</div>
+          <div class="element-property">🏠 One property has a private forest of 12,000 trees that absorbs 690 kg of CO2 every single night.</div>
+        </div>
+
+        <!-- People Slide -->
+        <div class="element-slide" data-index="4">
+          <div class="element-header">
+            <span class="element-icon">👥</span>
+            <span class="element-name">People</span>
+          </div>
+          <div class="element-desc">100% local staff. Revenue shared with villages. Your booking supports a family, a craft, a community.</div>
+          <div class="element-wellbeing">🧘 When your host has lived on this land for generations, the stories are real. The recipes are inherited.</div>
+          <div class="element-property">🏠 One of our homes is a women-led cooperative where every rupee circulates back to the village.</div>
+        </div>
+
+        <!-- Soul Slide -->
+        <div class="element-slide" data-index="5">
+          <div class="element-header">
+            <span class="element-icon">✨</span>
+            <span class="element-name">Soul</span>
+          </div>
+          <div class="element-desc">Sound healing, guided bird-watching, storytelling by fire. The thing that changes you.</div>
+          <div class="element-wellbeing">🧘 Zero light pollution boosts melatonin by up to 150%. You sleep deeper than you have in months.</div>
+          <div class="element-property">🏠 One host is a trained sound healer who uses singing bowls to calm your nervous system at sunrise.</div>
+        </div>
+      </div>
+
+      <!-- Dot indicators -->
+      <div class="element-dots" id="elementDots">
+        <span class="element-dot active" data-index="0"></span>
+        <span class="element-dot" data-index="1"></span>
+        <span class="element-dot" data-index="2"></span>
+        <span class="element-dot" data-index="3"></span>
+        <span class="element-dot" data-index="4"></span>
+        <span class="element-dot" data-index="5"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: THE FULL STORY ==================== -->
+  <main class="main" id="mainApp">
+
+    <!-- 2a. Remember? / The World We Lost -->
+    <section class="story-section anim-in" id="story">
+      <div class="section-header">
+        <span class="section-sub">The world we lost</span>
+        <h2 class="section-title">Remember?</h2>
+      </div>
+      <div class="scroll-section intro-story">
+        <p class="lead-p">
+          Remember when you could sit outside in the summer and actually enjoy the heat? When the night sky had so many stars you gave up counting? When you could cup your hands under a mountain stream and just drink?
+        </p>
+        <p>
+          Remember when food tasted like the earth it came from? When your grandmother's kitchen smelled like slow-cooked spices and woodsmoke, not reheated packaging? When sleeping meant actually sleeping, eight hours deep, no screen glow, no notification buzz, just crickets and cool air?
+        </p>
+        <p>
+          Remember when the air did not need an index number to tell you it was clean? When your skin was softer, your breathing was easier, and you did not even know why?
+        </p>
+        <p class="regional-p">
+          Every MLD property, whether it sits in the quiet deserts of Rajasthan, the living root bridges of the North East, the oak forests of Uttarakhand, or the cedar valleys of Himachal, is personally screened, audited, and held to a standard that most of the travel industry has never even considered. We check for over-tourism. We boost cultures that are on the edge of disappearing. We protect water sources that cities forgot existed. We help your lungs recover, your cortisol drop, and your body remember what rest actually feels like.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2b. You Cannot Put a Number on This -->
+    <section class="story-section anim-in">
+      <div class="number-card">
+        <p class="quote-highlight">
+          The feeling of filling your lungs with air that has no AQI warning. The taste of food that was in the soil three hours ago. The sound of absolute nothing at 2 AM. The slow realisation that your phone has been off for a day and you did not notice.
+        </p>
+        <p>
+          This is sustainability. Not a compliance report. Not a plastic badge. A feeling you forgot you were missing.
+        </p>
+        <p>
+          But we know you like numbers. And even though what we do cannot be neatly boxed into a spreadsheet, we have tried anyway. Because if something matters, it deserves to be measured, even imperfectly.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2c. How We Measure / 7 Parameters -->
+    <section class="story-section anim-in" id="score-section">
+      <div class="section-header">
+        <span class="section-sub">What we measure</span>
+        <h2 class="section-title">The 7 Parameters</h2>
+      </div>
+
+      <p class="hero-sub" style="margin-bottom: 28px;">
+        We started where the world starts: the 17 Sustainable Development Goals laid out by the United Nations. But 17 goals are built for nations. So we studied 7 years of our own data from homestays across India and distilled the SDGs into 7 categories that one home can control.
+      </p>
+
+      <div class="param-cards-container">
+        <!-- 1. Culture -->
+        <div class="param-card anim-in" style="--accent:#ff9999;">
+          <div class="param-card-header">
+            <div class="param-name">1. Culture, Heritage & Community</div>
+            <div class="param-weight">31%</div>
+          </div>
+          <div class="param-desc">Who works here? Who benefits? Is the food from the region? Is the architecture rooted in the land or imported from a catalogue? Does the property share its earnings with the village around it? This carries the most weight because sustainability without people is just landscaping.</div>
+          <div class="param-bar"><div class="param-bar-fill" style="width:0%;" data-width="31%"></div></div>
+        </div>
+
+        <!-- 2. Energy -->
+        <div class="param-card anim-in" style="--accent:#66b3ff;">
+          <div class="param-card-header">
+            <div class="param-name">2. Energy & Emissions</div>
+            <div class="param-weight">24%</div>
+          </div>
+          <div class="param-desc">Solar panels, efficient appliances, smart energy tracking, improved cookstoves. We look at how much energy a property uses and how hard it tries not to.</div>
+          <div class="param-bar"><div class="param-bar-fill" style="width:0%;" data-width="24%"></div></div>
+        </div>
+
+        <!-- 3. Access -->
+        <div class="param-card anim-in" style="--accent:#99ff99;">
+          <div class="param-card-header">
+            <div class="param-name">3. Access, Mobility & Local Economy</div>
+            <div class="param-weight">14%</div>
+          </div>
+          <div class="param-desc">Is the property embedded in the local economy? Does it support the nearest market, the closest artisan, the village clinic? A sustainable property strengthens the world around it, not just inside its gates.</div>
+          <div class="param-bar"><div class="param-bar-fill" style="width:0%;" data-width="14%"></div></div>
+        </div>
+
+        <!-- 4. Food & Water -->
+        <div class="param-card anim-in" style="--accent:#ffcc99;">
+          <div class="param-card-header">
+            <div class="param-name">4. Food, Fuel & Water</div>
+            <div class="param-weight">10%</div>
+          </div>
+          <div class="param-desc">Rainwater harvesting. Greywater recycling. Clean cooking fuel. The basic resources that most hotels and resorts still get wrong.</div>
+          <div class="param-bar"><div class="param-bar-fill" style="width:0%;" data-width="10%"></div></div>
+        </div>
+
+        <!-- 5. Waste -->
+        <div class="param-card anim-in" style="--accent:#c2c2f0;">
+          <div class="param-card-header">
+            <div class="param-name">5. Waste & Circularity</div>
+            <div class="param-weight">10%</div>
+          </div>
+          <div class="param-desc">Segregation at source. On-site composting of organic waste. Zero single-use plastic. A place that does not generate waste it cannot handle.</div>
+          <div class="param-bar"><div class="param-bar-fill" style="width:0%;" data-width="10%"></div></div>
+        </div>
+
+        <!-- 6. Landscape -->
+        <div class="param-card anim-in" style="--accent:#ffb3e6;">
+          <div class="param-card-header">
+            <div class="param-name">6. Landscape & Biodiversity</div>
+            <div class="param-weight">10%</div>
+          </div>
+          <div class="param-desc">Native trees. Wildlife corridors. Active rewilding. Building around nature instead of flattening it to build lawns.</div>
+          <div class="param-bar"><div class="param-bar-fill" style="width:0%;" data-width="10%"></div></div>
+        </div>
+
+        <!-- 7. Highlights -->
+        <div class="param-card anim-in" style="--accent:rgba(245,240,227,0.45);">
+          <div class="param-card-header">
+            <div class="param-name">7. Highlights & Stories</div>
+            <div class="param-weight">Qualitative</div>
+          </div>
+          <div class="param-desc">The things no checklist covers. A women-led cooperative. A saved forest patch. A grain that was going extinct until one kitchen brought it back. The human stories that make a property irreplaceable.</div>
+        </div>
+      </div>
+
+      <!-- DONUT CHART (100% Breakdown) -->
+      <div class="donut-wrapper anim-in">
+        <div class="donut-chart">
+          <svg viewBox="0 0 200 200" class="donut-svg">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="24"/>
+            <!-- Culture 31.1%: stroke-dasharray="156.3 346.4", offset=0 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#ff9999" stroke-width="24" stroke-dasharray="156.3 346.4" stroke-dashoffset="0" class="donut-seg" style="--delay:0.1s;"/>
+            <!-- Energy 24.4%: stroke-dasharray="122.6 380.0", offset=-156.3 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#66b3ff" stroke-width="24" stroke-dasharray="122.6 380.0" stroke-dashoffset="-156.3" class="donut-seg" style="--delay:0.2s;"/>
+            <!-- Access 14.4%: stroke-dasharray="72.4 430.3", offset=-278.9 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#99ff99" stroke-width="24" stroke-dasharray="72.4 430.3" stroke-dashoffset="-278.9" class="donut-seg" style="--delay:0.3s;"/>
+            <!-- Food 10.0%: stroke-dasharray="50.3 452.4", offset=-351.3 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#ffcc99" stroke-width="24" stroke-dasharray="50.3 452.4" stroke-dashoffset="-351.3" class="donut-seg" style="--delay:0.4s;"/>
+            <!-- Waste 10.0%: stroke-dasharray="50.3 452.4", offset=-401.6 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#c2c2f0" stroke-width="24" stroke-dasharray="50.3 452.4" stroke-dashoffset="-401.6" class="donut-seg" style="--delay:0.5s;"/>
+            <!-- Landscape 10.0%: stroke-dasharray="50.3 452.4", offset=-451.9 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#ffb3e6" stroke-width="24" stroke-dasharray="50.3 452.4" stroke-dashoffset="-451.9" class="donut-seg" style="--delay:0.6s;"/>
+          </svg>
+          <div class="donut-center">
+            <div class="donut-center-val">100%</div>
+            <div class="donut-center-label">Total Weight</div>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="donut-legend-item"><span class="donut-dot" style="background:#ff9999;"></span>Culture & People 31.1%</div>
+          <div class="donut-legend-item"><span class="donut-dot" style="background:#66b3ff;"></span>Energy & Power 24.4%</div>
+          <div class="donut-legend-item"><span class="donut-dot" style="background:#99ff99;"></span>Access & Economy 14.4%</div>
+          <div class="donut-legend-item"><span class="donut-dot" style="background:#ffcc99;"></span>Food, Fuel & Water 10.0%</div>
+          <div class="donut-legend-item"><span class="donut-dot" style="background:#c2c2f0;"></span>Waste Circularity 10.0%</div>
+          <div class="donut-legend-item"><span class="donut-dot" style="background:#ffb3e6;"></span>Landscape & Nature 10.0%</div>
+        </div>
+      </div>
+
+      <!-- Assessment Flow Pipeline -->
+      <div class="flow-pipeline anim-in">
+        <div class="flow-step">
+          <div class="flow-icon">📋</div>
+          <div class="flow-step-title">30 Questions</div>
+          <div class="flow-step-sub">Across 7 parameters</div>
+        </div>
+        <div class="flow-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">🧮</div>
+          <div class="flow-step-title">Score Calc</div>
+          <div class="flow-step-sub">Out of 90 points</div>
+        </div>
+        <div class="flow-arrow">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="flow-step">
+          <div class="flow-icon">⭐</div>
+          <div class="flow-step-title">Eco Rating</div>
+          <div class="flow-step-sub">6 Elements mapped</div>
+        </div>
+      </div>
+
+      <!-- Elements Row -->
+      <div class="elements-row anim-in">
+        <div class="element-pill" style="--el-color:#81D4FA;">🌬️ Air</div>
+        <div class="element-pill" style="--el-color:#80CBC4;">💧 Water</div>
+        <div class="element-pill" style="--el-color:#FFAB91;">🔥 Fire</div>
+        <div class="element-pill" style="--el-color:#A5D6A7;">🌍 Earth</div>
+        <div class="element-pill" style="--el-color:#FFE082;">👥 People</div>
+        <div class="element-pill" style="--el-color:#E1BEE7;">✨ Soul</div>
+      </div>
+    </section>
+
+    <!-- Scoring Methodology -->
+    <section class="story-section anim-in">
+      <div class="section-header">
+        <span class="section-sub">Our standards</span>
+        <h2 class="section-title">Scoring Methodology</h2>
+      </div>
+
+      <div class="glass-card scoring-card anim-in">
+        <div class="threshold-ring">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="52" class="th-track"/>
+            <circle cx="60" cy="60" r="52" class="th-fill" stroke-dasharray="326.7" stroke-dashoffset="98"/>
+          </svg>
+          <div class="threshold-val">3.5</div>
+        </div>
+        <div class="threshold-info">
+          <div class="threshold-title">Minimum Onboarding Score</div>
+          <div class="threshold-desc">Properties must score at least 3.5 out of 5.0 on our rigorous assessment matrix to be listed on MyLocalDost. This filters out superficial eco resorts.</div>
+        </div>
+      </div>
+
+      <div class="glass-card highlight-card anim-in">
+        <div class="highlight-icon">✨</div>
+        <div class="highlight-body">
+          <div class="highlight-title">Exceptions for Exceptional Properties</div>
+          <div class="highlight-text">We make minor relaxations for properties with extraordinary local heart. If a host has put immense effort into restoring an ancient native grain, nurturing a micro-local community cooperative, or running a 100% waste-free circular kitchen, we honor their dedication, share their unique stories, and welcome them.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Framework -->
+    <section class="story-section anim-in">
+      <div class="section-header">
+        <span class="section-sub">Under the hood</span>
+        <h2 class="section-title">Technical Framework</h2>
+      </div>
+
+      <div class="glass-card tech-intro-card anim-in" style="margin-bottom: 24px;">
+        <p>
+          The MyLocalDost Sustainability Assessment is an objective evaluation matrix designed to quantify a property's socio-ecological footprint. Adapted from the UN SDGs and localized for regional Indian dynamics over 7 years of field data, the system scores properties across 7 weighted parameters containing 30 precise indicators.
+        </p>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-card anim-in">
+          <div class="tech-card-header"><span class="tech-pct">31.1%</span><span class="tech-max">Max 28</span></div>
+          <div class="tech-card-title">Culture & Community</div>
+          <div class="tech-card-desc">Evaluates community integration. Key metrics include local employment over 80%, fair wages, and vernacular architecture.</div>
+        </div>
+        <div class="tech-card anim-in">
+          <div class="tech-card-header"><span class="tech-pct">24.4%</span><span class="tech-max">Max 22</span></div>
+          <div class="tech-card-title">Energy & Emissions</div>
+          <div class="tech-card-desc">Quantifies clean energy. Indicators assess solar infrastructure, smart consumption, and clean kitchen fuel.</div>
+        </div>
+        <div class="tech-card anim-in">
+          <div class="tech-card-header"><span class="tech-pct">14.4%</span><span class="tech-max">Max 13</span></div>
+          <div class="tech-card-title">Access & Economy</div>
+          <div class="tech-card-desc">Measures carbon intensity of transport and support for micro-local farm networks and village markets.</div>
+        </div>
+        <div class="tech-card anim-in">
+          <div class="tech-card-header"><span class="tech-pct">10.0%</span><span class="tech-max">Max 9</span></div>
+          <div class="tech-card-title">Food, Fuel & Water</div>
+          <div class="tech-card-desc">Assesses circularity. Metrics include rainwater harvesting, greywater reuse, and organic cultivation.</div>
+        </div>
+        <div class="tech-card anim-in">
+          <div class="tech-card-header"><span class="tech-pct">10.0%</span><span class="tech-max">Max 9</span></div>
+          <div class="tech-card-title">Waste & Circularity</div>
+          <div class="tech-card-desc">Evaluates waste loops. Focuses on segregation at source, composting, and zero-plastic policies.</div>
+        </div>
+        <div class="tech-card anim-in">
+          <div class="tech-card-header"><span class="tech-pct">10.0%</span><span class="tech-max">Max 9</span></div>
+          <div class="tech-card-title">Landscape & Forests</div>
+          <div class="tech-card-desc">Measures biophilic architecture, natural tree canopies, native planting, and wildlife safety paths.</div>
+        </div>
+      </div>
+
+      <div class="glass-card algo-card anim-in">
+        <div class="algo-label"><span>⚙️</span><span>ALGORITHM</span></div>
+        <div class="algo-formula">element_rating = (raw_score / max_score) &times; 5.0</div>
+        <div class="algo-formula">eco_rating = mean(air, water, fire, earth, people)</div>
+        <p class="algo-desc">
+          The 30 indicators compile a cumulative raw score out of 90. This dataset is algorithmically mapped to our primary framework to yield distinct ratings out of 5.0 for each element. The final Eco Rating is the mathematical mean of these scores.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2d. CO2 Impact Calculation -->
+    <section class="story-section anim-in" id="co2-section">
+      <div class="section-header">
+        <span class="section-sub">Carbon balance sheet</span>
+        <h2 class="section-title">CO2 Impact Calculation</h2>
+      </div>
+
+      <div class="glass-card co2-intro anim-in" style="margin-bottom: 24px;">
+        <div class="co2-intro-icon">🌍</div>
+        <div>
+          <p class="co2-intro-lead">Beyond assessment scores, this is how we actually measure the carbon footprint of every stay.</p>
+          <p>For every booking, our model calculates the emissions avoided through renewable practices and waste diversion, balanced against actual fuel burned and carbon absorbed by the property's protected land.</p>
+        </div>
+      </div>
+
+      <div class="co2-areas anim-in">
+        <div class="co2-area-card">
+          <div class="co2-area-icon">⚡</div>
+          <div class="co2-area-name">Electricity</div>
+          <div class="co2-area-what">CO2 avoided by off-grid solar & high-efficiency appliances</div>
+        </div>
+        <div class="co2-area-card">
+          <div class="co2-area-icon">💧</div>
+          <div class="co2-area-name">Water Systems</div>
+          <div class="co2-area-what">Credit from zero-energy spring draws & rainwater loops</div>
+        </div>
+        <div class="co2-area-card">
+          <div class="co2-area-icon">♻️</div>
+          <div class="co2-area-name">Waste Circularity</div>
+          <div class="co2-area-what">CO2 avoided by source composting and recycling diversion</div>
+        </div>
+        <div class="co2-area-card">
+          <div class="co2-area-icon">🔥</div>
+          <div class="co2-area-name">Cooking Fuel</div>
+          <div class="co2-area-what">Actual CO2 generated by kitchen fuel (LPG or biomass)</div>
+        </div>
+      </div>
+
+      <div class="section-header anim-in" style="margin-top: 16px; margin-bottom: 20px;">
+        <span class="section-sub">Case Study</span>
+        <h3 class="section-title" style="font-size: 22px;">Example: 1 Night, 2 Guests</h3>
+      </div>
+
+      <div class="calc-card anim-in">
+        <div class="calc-header">Electricity CO2 Avoided</div>
+        <div class="calc-steps">
+          <div class="calc-step"><span class="calc-step-num">1</span><span>Baseline: 4.0 kWh &times; 2 guests &times; 1 night = <b>8.0 kWh grid energy</b></span></div>
+          <div class="calc-step"><span class="calc-step-num">2</span><span>Efficiency savings (20%): 8.0 &times; 0.20 = <b>1.6 kWh saved</b></span></div>
+          <div class="calc-step"><span class="calc-step-num">3</span><span>Renewable solar offset credit (50% RE): <b>1.6 kWh clean energy</b></span></div>
+          <div class="calc-step"><span class="calc-step-num">4</span><span>Total avoided operations footprint: 0.73 &times; (1.6 + 1.6) = <b>2.34 kg CO2e</b></span></div>
+        </div>
+      </div>
+
+      <div class="calc-card anim-in">
+        <div class="calc-header">Waste CO2 Avoided</div>
+        <div class="calc-steps">
+          <div class="calc-step"><span class="calc-step-num">1</span><span>Landfill diversion: 1.5 &times; 2.0 kg = <b>3.0 kg CO2e</b></span></div>
+          <div class="calc-step"><span class="calc-step-num">2</span><span>Recycled metals & paper credit: 0.6 &times; 1.0 kg = <b>0.6 kg CO2e</b></span></div>
+          <div class="calc-step"><span class="calc-step-num">3</span><span>Composting carbon return: 0.1 &times; 1.0 kg = <b>0.1 kg CO2e</b></span></div>
+          <div class="calc-step"><span class="calc-step-num">4</span><span>Total carbon avoided by trash systems: <b>3.70 kg CO2e avoided</b></span></div>
+        </div>
+      </div>
+
+      <div class="calc-card anim-in">
+        <div class="calc-header">Tree Sequestration (Forest Land Offset)</div>
+        <div class="calc-steps">
+          <div class="calc-step"><span class="calc-step-num">1</span><span>12,000 protected trees &times; 21 kg CO2/year = <b>252,000 kg absorbed annually</b></span></div>
+          <div class="calc-step"><span class="calc-step-num">2</span><span>Per night absorption: 252,000 / 365 = <b>690.4 kg CO2e</b></span></div>
+          <div class="calc-step"><span class="calc-step-num">3</span><span>Per guest-night: 690.4 / 2 = <b>345.2 kg CO2e sequestered</b></span></div>
+        </div>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="kpi-grid anim-in">
+        <div class="kpi-card">
+          <div class="kpi-val">6.1 <span>kg</span></div>
+          <div class="kpi-label">Avoided Operational CO2e</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">690 <span>kg</span></div>
+          <div class="kpi-label">Tree Sequestration / Night</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">345 <span>kg</span></div>
+          <div class="kpi-label">Per Guest-Night Capture</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">0.5 <span>kg</span></div>
+          <div class="kpi-label">Cooking CO2e Emitted</div>
+        </div>
+      </div>
+
+      <div class="section-header anim-in" style="margin-top: 16px; margin-bottom: 20px;">
+        <span class="section-sub">Audit safeguards</span>
+        <h3 class="section-title" style="font-size: 22px;">Key Design Choices</h3>
+      </div>
+
+      <div class="safeguard-list">
+        <div class="safeguard-item anim-in">
+          <div class="safeguard-num">01</div>
+          <div class="safeguard-body">
+            <div class="safeguard-title">Caps on Efficiency Claims</div>
+            <div class="safeguard-desc">Energy efficiency is strictly capped at 70% and water conservation at 80% to guard against unrealistic projections.</div>
+          </div>
+        </div>
+        <div class="safeguard-item anim-in">
+          <div class="safeguard-num">02</div>
+          <div class="safeguard-body">
+            <div class="safeguard-title">RE Additionality at 50%</div>
+            <div class="safeguard-desc">Only half of renewable energy consumption is credited, accounting for regional power structures.</div>
+          </div>
+        </div>
+        <div class="safeguard-item anim-in">
+          <div class="safeguard-num">03</div>
+          <div class="safeguard-body">
+            <div class="safeguard-title">Cooking is a Direct Deduction</div>
+            <div class="safeguard-desc">Unlike energy offsets (which represent avoided city grid loads), kitchen combustion is treated as a carbon deduction.</div>
+          </div>
+        </div>
+        <div class="safeguard-item anim-in">
+          <div class="safeguard-num">04</div>
+          <div class="safeguard-body">
+            <div class="safeguard-title">Forest Sequestration Reported Separately</div>
+            <div class="safeguard-desc">Because tree absorption is massively larger than operational metrics (345 kg compared to 6 kg), it is catalogued as a distinct, land-based metric to ensure accuracy.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guest Experience / 6 Element Flashcards -->
+    <section class="story-section anim-in" id="impact-section">
+      <div class="section-header">
+        <span class="section-sub">Interactive cards</span>
+        <h2 class="section-title">The Guest Experience</h2>
+      </div>
+
+      <div class="glass-card highlight-card anim-in" style="margin-bottom: 24px;">
+        <div class="highlight-icon">🧘</div>
+        <div class="highlight-body">
+          <div class="highlight-title">Your Stay. Your Senses.</div>
+          <div class="highlight-text">We translate our scientific assessment into six tactile areas focused entirely on your health and rest. Tap any card below to reveal the stories and science behind your stay.</div>
+        </div>
+      </div>
+
+      <div class="fc-grid">
+        <!-- Air Card -->
+        <div class="fc-card anim-in" onclick="this.classList.toggle('flipped')" style="--fc-color:#81D4FA;--fc-bg:rgba(129,212,250,0.04);">
+          <div class="fc-inner">
+            <div class="fc-front">
+              <span class="fc-score">4.1</span>
+              <span class="fc-emoji-big">🌬️</span>
+              <span class="fc-card-name">Air</span>
+              <span class="fc-card-sub">AQI below 20 & PM2.5 below 20</span>
+              <span class="fc-tap">tap to flip</span>
+            </div>
+            <div class="fc-back">
+              <span class="fc-back-title">Breathe pure, unfiltered atmosphere.</span>
+              <span class="fc-back-body">Our properties rest in high-altitude forests and wilderness zones with AQI levels regularly below 20. Clean, oxygen-dense air that clears city smog.</span>
+              <span class="fc-back-hl">🫁 3 days here measurably lowers systemic body inflammation.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Water Card -->
+        <div class="fc-card anim-in" onclick="this.classList.toggle('flipped')" style="--fc-color:#80CBC4;--fc-bg:rgba(128,203,196,0.04);">
+          <div class="fc-inner">
+            <div class="fc-front">
+              <span class="fc-score">4.4</span>
+              <span class="fc-emoji-big">💧</span>
+              <span class="fc-card-name">Water</span>
+              <span class="fc-card-sub">Spring Sourced & chemical-free</span>
+              <span class="fc-tap">tap to flip</span>
+            </div>
+            <div class="fc-back">
+              <span class="fc-back-title">Pure water, direct from the source.</span>
+              <span class="fc-back-body">Sourced from local springs and mountains, filtered through clean gravel beds without harsh chemicals, chlorine, or synthetic fluoride.</span>
+              <span class="fc-back-hl">💧 Pure spring water naturally softens hair and skin cells.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fire Card -->
+        <div class="fc-card anim-in" onclick="this.classList.toggle('flipped')" style="--fc-color:#FFAB91;--fc-bg:rgba(255,171,145,0.04);">
+          <div class="fc-inner">
+            <div class="fc-front">
+              <span class="fc-score">4.2</span>
+              <span class="fc-emoji-big">🔥</span>
+              <span class="fc-card-name">Fire (Food)</span>
+              <span class="fc-card-sub">Slow Chulha & farm ingredients</span>
+              <span class="fc-tap">tap to flip</span>
+            </div>
+            <div class="fc-back">
+              <span class="fc-back-title">Earth-to-table honest cooking.</span>
+              <span class="fc-back-body">Meals are prepared over traditional slow-burning wood chulhas by village cooks, using seasonal vegetables gathered from the surrounding soil.</span>
+              <span class="fc-back-hl">🍲 Chulha cooking retains 30% more rich antioxidants.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Earth Card -->
+        <div class="fc-card anim-in" onclick="this.classList.toggle('flipped')" style="--fc-color:#A5D6A7;--fc-bg:rgba(165,214,167,0.04);">
+          <div class="fc-inner">
+            <div class="fc-front">
+              <span class="fc-score">4.6</span>
+              <span class="fc-emoji-big">🌍</span>
+              <span class="fc-card-name">Earth</span>
+              <span class="fc-card-sub">Carbon-negative rewilding canopy</span>
+              <span class="fc-tap">tap to flip</span>
+            </div>
+            <div class="fc-back">
+              <span class="fc-back-title">A landscape that heals itself.</span>
+              <span class="fc-back-body">We protect native tree canopies, organic compost loops, and wildlife passages, keeping the surrounding hills and valleys structurally safe.</span>
+              <span class="fc-back-hl">🌲 Tree phytoncides reduce stress cortisol by 10 to 15%.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- People Card -->
+        <div class="fc-card anim-in" onclick="this.classList.toggle('flipped')" style="--fc-color:#FFE082;--fc-bg:rgba(255,224,130,0.04);">
+          <div class="fc-inner">
+            <div class="fc-front">
+              <span class="fc-score">4.3</span>
+              <span class="fc-emoji-big">👥</span>
+              <span class="fc-card-name">People</span>
+              <span class="fc-card-sub">100% Local Staff & revenue loops</span>
+              <span class="fc-tap">tap to flip</span>
+            </div>
+            <div class="fc-back">
+              <span class="fc-back-title">Embedded in the village heartbeat.</span>
+              <span class="fc-back-body">Every host and helper is local to the soil, sharing actual family histories and traditional cooking recipes that keep local heritages alive.</span>
+              <span class="fc-back-hl">🤝 Your booking funds local schools and village cooperatives.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Soul Card -->
+        <div class="fc-card anim-in" onclick="this.classList.toggle('flipped')" style="--fc-color:#E1BEE7;--fc-bg:rgba(225,190,231,0.04);">
+          <div class="fc-inner">
+            <div class="fc-front">
+              <span class="fc-score">4.5</span>
+              <span class="fc-emoji-big">✨</span>
+              <span class="fc-card-name">Soul</span>
+              <span class="fc-card-sub">Sound Healing & sunrise bowls</span>
+              <span class="fc-tap">tap to flip</span>
+            </div>
+            <div class="fc-back">
+              <span class="fc-back-title">Deep rest you cannot get in cities.</span>
+              <span class="fc-back-body">Private sunrise sessions with traditional metal singing bowls, guided bird-watching through virgin valleys, and storytelling by fire.</span>
+              <span class="fc-back-hl">🧘 Sound waves relax your central nervous system instantly.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eco Rating Table -->
+      <div class="section-header anim-in" style="margin-top: 36px; margin-bottom: 20px;">
+        <span class="section-sub">Eco Tiers</span>
+        <h3 class="section-title" style="font-size: 22px;">How We Classify Stays</h3>
+      </div>
+
+      <div class="tier-table-wrapper anim-in">
+        <table class="tier-table">
+          <thead>
+            <tr>
+              <th>Tier</th>
+              <th>Score</th>
+              <th>What it Means</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tier-name">Tier 1: Eco Starter</td>
+              <td class="tier-score">Below 2.5</td>
+              <td>First foundational steps taken toward sustainability.</td>
+            </tr>
+            <tr>
+              <td class="tier-name">Tier 2: Eco Practitioner</td>
+              <td class="tier-score">2.5 to 3.4</td>
+              <td>Solid environmental practices established with room to grow.</td>
+            </tr>
+            <tr>
+              <td class="tier-name">Tier 3: Eco Leader</td>
+              <td class="tier-score">3.5 to 4.2</td>
+              <td>A genuinely responsible, high-impact stay that protects its community.</td>
+            </tr>
+            <tr>
+              <td class="tier-name">Tier 4: Eco Champion</td>
+              <td class="tier-score">4.3 and above</td>
+              <td>Setting the global standard for carbon-negative hospitality.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2e. Going Beyond / Offsets -->
+    <section class="story-section anim-in" id="offset-section">
+      <div class="section-header">
+        <span class="section-sub">Going Beyond</span>
+        <h2 class="section-title">Verified Action</h2>
+      </div>
+
+      <div class="glass-card highlight-card anim-in" style="margin-bottom: 24px;">
+        <div class="highlight-icon">🌱</div>
+        <div class="highlight-body">
+          <div class="highlight-title">Verified Carbon Action</div>
+          <div class="highlight-text">We do not stop at auditing. For every single booking, we invest in vetted reforestation and conservation projects both around our properties and across the country.</div>
+        </div>
+      </div>
+
+      <div class="offset-pillars anim-in">
+        <div class="offset-pillar">
+          <div class="offset-pillar-icon">🏔️</div>
+          <div class="offset-pillar-title">Local Projects</div>
+          <div class="offset-pillar-desc">We plant native trees, restore local watersheds, and setup solar power directly around homestays.</div>
+        </div>
+        <div class="offset-pillar">
+          <div class="offset-pillar-icon">🇺🇳</div>
+          <div class="offset-pillar-title">UN-Verified Offsets</div>
+          <div class="offset-pillar-desc">We channel funds into certified clean energy and community projects throughout India via the UN system.</div>
+        </div>
+        <div class="offset-pillar">
+          <div class="offset-pillar-icon">🧘</div>
+          <div class="offset-pillar-title">Guest Experiences</div>
+          <div class="offset-pillar-desc">Sound healing, biophilic forest walks, and organic harvesting that offset travel stresses.</div>
+        </div>
+      </div>
+
+      <div class="glass-card offset-summary anim-in">
+        <div class="offset-summary-icon">♻️</div>
+        <div class="offset-summary-body">
+          <div class="offset-summary-title">The Circular Loop</div>
+          <div class="offset-summary-text">Assess &rarr; Score &rarr; Calculate CO2 &rarr; Show Impact &rarr; Offset &rarr; Reinvigorate. Every booking is carefully designed to leave the world a little lighter than we found it.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing / What If -->
+    <section class="closing-section anim-in">
+      <p class="highlight-p">
+        What if you and I could rewind the planet? Not by protests, not by guilt, not by printing paper trees.
+      </p>
+      <p>
+        Just by choosing where we sleep.
+      </p>
+      <p>
+        Every booking on MyLocalDost supports a home that harvests its own rain, feeds its village, grows its own food, plants its own trees, and refuses to let its culture disappear. You do not have to change your life. You just have to pick a different place to rest.
+      </p>
+      <p>
+        The stars have not gone anywhere. The streams still run clean in places most people have never heard of. The air is still pure where the forests are still standing. The food still tastes the way it used to where the kitchens have not forgotten.
+      </p>
+      <p>
+        And the best part? You do not leave it behind. You take it with you. The rhythm of sleeping early, the taste of real food, the habit of breathing deeply, the quiet confidence of knowing your money went somewhere good. It starts at an MLD property. It follows you home. And slowly, stay by stay, it starts to spread.
+      </p>
+      <p>That is how we grow back. One home, one guest, one stay at a time.</p>
+      <div class="tagline">MyLocalDost. Rewind the Planet.</div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FLOATING TAB BAR DOCK ==================== -->
+  <nav class="tab-bar" id="tabBar">
+    <button class="tab-btn active" onclick="scrollToSection('banner')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9L12 2L21 9V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V9Z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="tab-btn" onclick="scrollToSection('score-section')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Score</span>
+    </button>
+    <button class="tab-btn" onclick="scrollToSection('co2-section')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-linecap="round"/></svg>
+      <span>CO2</span>
+    </button>
+    <button class="tab-btn" onclick="scrollToSection('impact-section')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6 2 3 7 3 12c0 6 9 10 9 10s9-4 9-10c0-5-3-10-9-10z"/></svg>
+      <span>Impact</span>
+    </button>
+    <button class="tab-btn" onclick="scrollToSection('offset-section')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/></svg>
+      <span>Offset</span>
+    </button>
+  </nav>
+
+  <!-- ==================== JAVASCRIPT CONTROLLERS ==================== -->
+  <script>
+    // --------------------------------------------------------------------------
+    // LOADING SCREEN & COUNTERS INITIALIZATION
+    // --------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      document.body.classList.add('loading');
+
+      // Stagger elements entering
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.dataset.delay || 0;
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+              
+              // Trigger param fills
+              const fillBar = entry.target.querySelector('.param-bar-fill');
+              if (fillBar) {
+                fillBar.style.width = fillBar.dataset.width;
+              }
+            }, Number(delay));
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+
+      // Stagger animation delays for cards
+      document.querySelectorAll('.anim-in').forEach((el, idx) => {
+        el.dataset.delay = Math.min(idx * 60, 360);
+        observer.observe(el);
+      });
+
+      // Fade loading screen out after completion
+      setTimeout(() => {
+        document.getElementById('loadingScreen').classList.add('hide');
+        document.body.classList.remove('loading');
+        document.body.classList.add('loaded');
+
+        // Let the SVG Donut chart transition in cleanly
+        setTimeout(() => {
+          const donut = document.querySelector('.donut-wrapper');
+          if (donut) donut.classList.add('visible');
+        }, 500);
+      }, 3000);
+    });
+
+    // --------------------------------------------------------------------------
+    // SECTION 1: 6 ELEMENTS CAROUSEL CONTROLLER
+    // --------------------------------------------------------------------------
+    const slides = document.querySelectorAll('.element-slide');
+    const dots = document.querySelectorAll('.element-dot');
+    let currentIdx = 0;
+    let autoplayTimer;
+
+    function goToSlide(idx) {
+      slides[currentIdx].classList.remove('active');
+      dots[currentIdx].classList.remove('active');
+      currentIdx = idx;
+      slides[currentIdx].classList.add('active');
+      dots[currentIdx].classList.add('active');
+    }
+
+    function nextSlide() {
+      goToSlide((currentIdx + 1) % slides.length);
+    }
+
+    function startAutoplay() {
+      autoplayTimer = setInterval(nextSlide, 3500);
+    }
+
+    // Interactive dot navigation
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        clearInterval(autoplayTimer);
+        goToSlide(parseInt(dot.dataset.index));
+        startAutoplay();
+      });
+    });
+
+    // Touch gesture swipe support for mobile
+    let startY = 0;
+    const slider = document.getElementById('elementSlider');
+
+    slider.addEventListener('touchstart', (e) => {
+      startY = e.touches[0].clientY;
+      clearInterval(autoplayTimer);
+    }, { passive: true });
+
+    slider.addEventListener('touchend', (e) => {
+      const diff = startY - e.changedTouches[0].clientY;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) {
+          // Swipe up → next
+          goToSlide((currentIdx + 1) % slides.length);
+        } else {
+          // Swipe down → prev
+          goToSlide((currentIdx - 1 + slides.length) % slides.length);
+        }
+      }
+      startAutoplay();
+    }, { passive: true });
+
+    startAutoplay();
+
+    // --------------------------------------------------------------------------
+    // DOCK NAVIGATION & SCROLL TRACKING
+    // --------------------------------------------------------------------------
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const banner = document.getElementById('banner');
+      const nav = document.getElementById('mainNav');
+      const tabs = document.getElementById('tabBar');
+
+      // Auto-toggle navigation show/hide states past Hero Banner
+      const threshold = banner ? (banner.offsetHeight - 80) : 400;
+      if (scrollY > threshold) {
+        nav.classList.add('show');
+        tabs.classList.add('show');
+      } else {
+        nav.classList.remove('show');
+        tabs.classList.remove('show');
+      }
+
+      // Highlight active navigation tab based on viewport position
+      const sections = [
+        { id: 'story', idx: 0 },
+        { id: 'score-section', idx: 1 },
+        { id: 'co2-section', idx: 2 },
+        { id: 'impact-section', idx: 3 },
+        { id: 'offset-section', idx: 4 }
+      ];
+
+      let activeIdx = 0;
+      sections.forEach((s) => {
+        const el = document.getElementById(s.id);
+        if (el) {
+          const top = el.offsetTop - 150;
+          if (scrollY >= top) {
+            activeIdx = s.idx;
+          }
+        }
+      });
+
+      document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === activeIdx);
+      });
+    });
+  </script>
+</body>
+</html>
